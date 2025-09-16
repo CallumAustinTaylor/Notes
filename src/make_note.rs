@@ -5,7 +5,6 @@
  * file, however. let's start with creating a variable that holds the serialzed json set. 
  */
 use std::error::Error;
-use std::os::unix::fs::OpenOptionsExt;
 use serde::{Serialize, Deserialize};
 use std::io::{self};
 use std::fs::{self, File};
