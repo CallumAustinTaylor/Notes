@@ -4,11 +4,12 @@
  * which makes a variable for me which I then write to a file. I would need to append it to the
  * file, however. let's start with creating a variable that holds the serialzed json set. 
  */
-use std::error;
+use std::error::Error;
+use std::os::unix::fs::OpenOptionsExt;
 use serde::{Serialize, Deserialize};
-use serde_json::json;
-use std::io::{self, prelude::*};
-use std::fs::File;
+use std::io::{self};
+use std::fs::{self, File};
+use std::io::Write;
 
 #[derive(Serialize, Deserialize)]
 struct Note {
@@ -18,9 +19,7 @@ struct Note {
     date_created: String,
 }
 
-type Result<T> = std::result::Result<T, Box<dyn error::Error>>;
-
-fn make_note() -> Result<String> {
+pub fn make_json() -> Result<String, Box<dyn Error>> {
     // Create a new mutable todo string for making a note json attr set.
     let mut todo = String::new();
      
@@ -42,14 +41,19 @@ fn make_note() -> Result<String> {
         date_created: String::from("Today.")//TIME(FIND SOME CRATE)
     };
 
-    let json = serde_json::to_string(&note)?
+    let json = serde_json::to_string(&note)?;
+    Ok(json)
 }
 
 /*
  * In order for my code to then write to a file. I need to use std::fs::File.
- * I would like to firstly take the output of make_note() and input it to a new function called
- * write_to_file(make_note()).
+ * I would like to firstly take the output of make_json() and input it to a new function called
+ * write_to_file(make_json()).
  */
 
-fn write_to_file(make_note()) -> Result<()> {
+pub fn write_to_file() -> Result<(), Box<dyn Error>> {
+    let json = make_json()?;
+    let mut file = File::options().append(true).create(true).open("/home/callum/Documents/notes.json")?;
+    writeln!(&mut file, "{json}")?;
+    Ok(())
 }

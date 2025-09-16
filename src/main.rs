@@ -7,5 +7,5 @@
 mod make_note;
 
 fn main() {
-    make_note::make_note();
+    make_note::write_to_file();
 }
