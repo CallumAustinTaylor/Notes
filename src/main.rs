@@ -4,6 +4,8 @@
 // I could make a json struct that holds notes. 
 // I need serde json. 
 // I need std::io::File, std::io::Write.
-fn main() {
+mod make_note;
 
+fn main() {
+    make_note::make_note();
 }
